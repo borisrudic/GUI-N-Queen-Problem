@@ -32,6 +32,7 @@ namespace Rasporedjivanje_n_dama_na_tabli
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
+            this.label3 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // button1
@@ -47,11 +48,12 @@ namespace Rasporedjivanje_n_dama_na_tabli
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 39.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(175, 262);
+            this.label1.Location = new System.Drawing.Point(176, 199);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(393, 61);
             this.label1.TabIndex = 1;
             this.label1.Text = "MAJMUNEEEE";
+            this.label1.Click += new System.EventHandler(this.label1_Click);
             // 
             // label2
             // 
@@ -62,11 +64,22 @@ namespace Rasporedjivanje_n_dama_na_tabli
             this.label2.TabIndex = 2;
             this.label2.Text = "label2";
             // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Location = new System.Drawing.Point(285, 312);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(284, 13);
+            this.label3.TabIndex = 3;
+            this.label3.Text = "MAJMUN CES DA BUDES I BOLJI NECES NI DA BUDES";
+            this.label3.Click += new System.EventHandler(this.label3_Click);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
+            this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.button1);
@@ -82,6 +95,7 @@ namespace Rasporedjivanje_n_dama_na_tabli
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label3;
     }
 }
 
