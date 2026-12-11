@@ -24,4 +24,6 @@ The solver uses recursive backtracking. It places one queen per row and skips an
 
 ## License
 
-Distributed under the [MIT License](LICENSE).
+This project is licensed under the MIT License.
+
+See the [LICENSE](LICENSE) file for details.
