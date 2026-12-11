@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("Rasporedjivanje n dama na tabli")]
+[assembly: AssemblyTitle("Postavljanje n dama na tabli")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("Rasporedjivanje n dama na tabli")]
+[assembly: AssemblyProduct("Postavljanje n dama na tabli")]
 [assembly: AssemblyCopyright("Copyright ©  2021")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("de547235-3036-4f01-9f37-c67ab178f3b0")]
+[assembly: Guid("4dc5ae76-486b-4dbf-ab5a-b6a9fb534531")]
 
 // Version information for an assembly consists of the following four values:
 //

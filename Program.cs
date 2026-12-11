@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Rasporedjivanje_n_dama_na_tabli
+namespace Postavljanje_n_dama_na_tabli
 {
     static class Program
     {
