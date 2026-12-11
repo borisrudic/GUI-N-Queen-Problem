@@ -1,5 +1,33 @@
-bin/
-obj/
+# Build directories
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+
+# Visual Studio
 .vs/
 *.user
 *.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# NuGet
+packages/
+*.nupkg
+*.snupkg
+
+# Build and test results
+TestResults/
+artifacts/
+
+# Temporary files
+*.tmp
+*.log
+
+# Operating system
+Thumbs.db
+Desktop.ini
+.DS_Store

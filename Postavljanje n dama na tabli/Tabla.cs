@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Drawing;
 using System.Windows.Forms;
@@ -11,6 +12,11 @@ namespace Postavljanje_n_dama_na_tabli
     class Tabla
     {
         int n;
+
+        public Tabla () //podrazumevani konstruktor
+        {
+            n = 4;
+        }
 
         public Tabla (int n)
         {
@@ -25,9 +31,11 @@ namespace Postavljanje_n_dama_na_tabli
         public void IscrtajTablu (PictureBox platno)
         {
             SolidBrush cetka = new SolidBrush(Color.Black);
-            Graphics g = platno.CreateGraphics();
+            Bitmap slika = new Bitmap(580, 580);
+            Graphics g = Graphics.FromImage(slika);
             g.Clear(Color.White);
             float sirinaPolja = platno.Width / n;
+
             for (int i = 0; i < n; i++)
             {
                 for (int j = 0; j < n; j++)
@@ -38,6 +46,8 @@ namespace Postavljanje_n_dama_na_tabli
                     }
                 }
             }
+
+            platno.Image = slika;
         }
     }
 }
