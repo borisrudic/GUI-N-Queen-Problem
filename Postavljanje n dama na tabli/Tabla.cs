@@ -5,12 +5,13 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Drawing;
-using System.Windows.Forms;
 
 namespace Postavljanje_n_dama_na_tabli
 {
     class Tabla
     {
+        private const int VelicinaSlike = 580;
+
         int n;
 
         public Tabla () //podrazumevani konstruktor
@@ -28,13 +29,13 @@ namespace Postavljanje_n_dama_na_tabli
             get { return n; }
         }
 
-        public void IscrtajTablu (PictureBox platno)
+        public Bitmap IscrtajTablu()
         {
-            SolidBrush cetka = new SolidBrush(Color.Black);
-            Bitmap slika = new Bitmap(580, 580);
-            Graphics g = Graphics.FromImage(slika);
+            int sirinaPolja = VelicinaSlike / n;
+            int stranicaTable = n * sirinaPolja;
+            Bitmap slika = new Bitmap(stranicaTable, stranicaTable);
+            using Graphics g = Graphics.FromImage(slika);
             g.Clear(Color.White);
-            float sirinaPolja = platno.Width / n;
 
             for (int i = 0; i < n; i++)
             {
@@ -42,12 +43,12 @@ namespace Postavljanje_n_dama_na_tabli
                 {
                     if ((i + j) % 2 == 1)
                     {
-                        g.FillRectangle(cetka, i * sirinaPolja, j * sirinaPolja, sirinaPolja, sirinaPolja);
+                        g.FillRectangle(Brushes.Black, i * sirinaPolja, j * sirinaPolja, sirinaPolja, sirinaPolja);
                     }
                 }
             }
 
-            platno.Image = slika;
+            return slika;
         }
     }
 }

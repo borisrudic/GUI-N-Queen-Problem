@@ -29,8 +29,12 @@ namespace Postavljanje_n_dama_na_tabli
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            //MinimumSize = new Size(820, 712);
-            //MaximumSize = new Size(820, 712);
+            Rectangle radnaPovrsina = Screen.FromControl(this).WorkingArea;
+            int sirina = Math.Min(Width, radnaPovrsina.Width);
+            int visina = Math.Min(Height, radnaPovrsina.Height);
+            int x = Math.Clamp(Left, radnaPovrsina.Left, radnaPovrsina.Right - sirina);
+            int y = Math.Clamp(Top, radnaPovrsina.Top, radnaPovrsina.Bottom - visina);
+            Bounds = new Rectangle(x, y, sirina, visina);
         }
 
         private void PostavljanjeNDama (bool[,] matrica, int trenutniRed) //bektreking algoritam
@@ -102,20 +106,13 @@ namespace Postavljanje_n_dama_na_tabli
             }
         }
 
-        private Image cropImage (Image img, Rectangle cropArea) //metoda koja kropuje sliku
-        {
-            Bitmap bmpImage = new Bitmap(img);
-            return bmpImage.Clone(cropArea, bmpImage.PixelFormat);
-        }
-
         private void btnSacuvaj_Click(object sender, EventArgs e)
         {
             sfd.Filter = "JPG(*.JPG)|*.jpg"; //omogucava da se slika cuva u jpg formatu
             sfd.FileName = $"Tabla broj {lblBrojTable.Text} od {nizBrojevaResenja[n - 4]}";
             if (sfd.ShowDialog() == DialogResult.OK)
             {
-                //slika se kropuje pre cuvanja (potrebno kada dimenzije pbx-a nisu deljive sa n)
-                cropImage(pbxSlikaTable.Image, new Rectangle(0, 0, n * (pbxSlikaTable.Width / n), n * (pbxSlikaTable.Height / n))).Save(sfd.FileName);
+                pbxSlikaTable.Image.Save(sfd.FileName);
             }
         }
 

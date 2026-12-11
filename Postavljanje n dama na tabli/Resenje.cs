@@ -31,20 +31,26 @@ namespace Postavljanje_n_dama_na_tabli
         #region metode
         public void IscrtajNaTabli (PictureBox platno)
         {
-            t.IscrtajTablu(platno);
-            float sirinaPolja = platno.Width / t.N;
-            Graphics g = Graphics.FromImage((Bitmap)platno.Image);
+            Bitmap slika = t.IscrtajTablu();
+            int sirinaPolja = slika.Width / t.N;
 
-            for (int i = 0; i < t.N; i++)
+            using (Graphics g = Graphics.FromImage(slika))
             {
-                for (int j = 0; j < t.N; j++)
+                for (int i = 0; i < t.N; i++)
                 {
-                    if (matrica[i, j])
+                    for (int j = 0; j < t.N; j++)
                     {
-                        g.DrawImage(Properties.Resources.crvenaKraljica, i * sirinaPolja, j * sirinaPolja, sirinaPolja, sirinaPolja);
+                        if (matrica[i, j])
+                        {
+                            g.DrawImage(Properties.Resources.crvenaKraljica, i * sirinaPolja, j * sirinaPolja, sirinaPolja, sirinaPolja);
+                        }
                     }
                 }
             }
+
+            Image prethodnaSlika = platno.Image;
+            platno.Image = slika;
+            prethodnaSlika?.Dispose();
         }
 
         public void IspisiUKonzoli (bool[,] matrica)
