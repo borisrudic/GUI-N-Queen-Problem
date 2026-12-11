@@ -1,6 +1,6 @@
 # N-Queens Solver
 
-I built this C# Windows Forms app as a school project to visualize the N-Queens problem. The app finds every way to place N queens on an N × N chessboard so that no two share a row, column, or diagonal.
+We built this C# Windows Forms app as a group school project to visualize the N-Queens problem. The app finds every way to place N queens on an N × N chessboard so that no two share a row, column, or diagonal.
 
 ![The N-Queens Solver showing solution 13 on an 8 × 8 chessboard](assets/screenshot.png)
 
@@ -21,3 +21,7 @@ dotnet run --project "Postavljanje n dama na tabli/Postavljanje n dama na tabli.
 ## How the solver works
 
 The solver uses recursive backtracking. It places one queen per row and skips any square whose column or diagonal is already occupied. When it reaches a dead end or records a complete solution, it removes the last queen and tries the next placement.
+
+## License
+
+Distributed under the [MIT License](LICENSE).
