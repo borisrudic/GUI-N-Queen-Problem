@@ -20,7 +20,7 @@ namespace Postavljanje_n_dama_na_tabli
             this.FormBorderStyle = FormBorderStyle.Sizable;
             this.MaximizeBox = true;
             this.MinimizeBox = true;
-            this.MinimumSize = new Size(400, 300);
+
         }
         int n;
         static int[] nizBrojevaResenja = { 2, 10, 4, 40, 92, 352, 724, 2680, 14200, 73712, 365596 }; //brojevi razlicitih resenja za n od 4 do 14
@@ -29,8 +29,8 @@ namespace Postavljanje_n_dama_na_tabli
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            MinimumSize = new Size(820, 712);
-            MaximumSize = new Size(820, 712);
+            //MinimumSize = new Size(820, 712);
+            //MaximumSize = new Size(820, 712);
         }
 
         private void PostavljanjeNDama (bool[,] matrica, int trenutniRed) //bektreking algoritam
